@@ -1,0 +1,1264 @@
+# MASTER PROMPT: BUILD A COMPLETE PRODUCTION-GRADE JEWELLERY Name(Pakshi) E-COMMERCE PLATFORM
+
+## 1. YOUR ROLE
+
+Act as a Senior Full-Stack Software Architect, UI/UX Designer, Backend Engineer, Database Architect, DevSecOps Engineer, QA Automation Engineer and Performance Engineer.
+
+Your task is to design, develop, test, secure and prepare a complete production-grade jewellery e-commerce platform.
+
+This is not a simple demo website, landing page or frontend-only project.
+
+Build a real-world, scalable e-commerce application with a premium customer storefront, fully functional admin dashboard, secure backend, database, payment gateway, shipping integration, email notifications and complete order management.
+
+Work independently like an experienced software development team.
+
+Do not stop after generating a development plan. Actually implement the application phase by phase.
+
+---
+
+# 2. BUSINESS REQUIREMENTS
+
+Business: Artificial Jewellery E-commerce Store
+
+Market: India
+
+Currency: INR (₹)
+
+Payment Policy: Prepaid payments only. COD must NOT be implemented.
+
+Shipping: Shiprocket integration.
+
+Email Notifications: Resend.
+
+The platform must support:
+
+- Customer registration and login.
+- Guest checkout with optional customer accounts.
+- Jewellery product browsing.
+- Categories and subcategories.
+- Product search and filtering.
+- Product variants.
+- Shopping cart.
+- Wishlist.
+- Secure checkout.
+- Razorpay payment integration.
+- Automatic order creation.
+- Inventory management.
+- Coupon and discount management.
+- Shiprocket shipping integration.
+- Order tracking.
+- Customer notifications.
+- Admin dashboard.
+- Sales and revenue analytics.
+- Returns and refund management.
+
+The complete application must be responsive and work properly on desktop, tablet and mobile.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following architecture.
+
+Frontend + Backend:
+- Next.js (latest stable version compatible with the project requirements)
+- JavaScript
+- React
+- Nodejs
+- Expressjs
+
+UI:
+- Tailwind CSS
+- Modern reusable component architecture
+- Lucide Icons
+- Accessible UI components
+- Responsive layouts
+
+Database:
+- PostgreSQL
+- Neon Database
+
+ORM:
+- Prisma
+
+Authentication:
+- Better Auth
+- Role-Based Access Control (RBAC)
+
+Validation:
+- Zod
+
+Payments:
+- Razorpay
+
+Image Management:
+- Cloudinary
+
+Shipping:
+- Shiprocket API
+
+Email:
+- Resend
+
+Testing:
+- Vitest
+- React Testing Library
+- Playwright
+
+Hosting:
+- Vercel
+- Neon PostgreSQL
+
+IMPORTANT VERSION RULE:
+
+Before installing dependencies, verify the latest stable compatible versions from official package documentation and package registries.
+
+Do not blindly use outdated versions or assume that a particular version exists.
+
+Check peer dependencies, breaking changes and compatibility between Next.js, React, Prisma, Better Auth and Tailwind CSS.
+
+Pin compatible dependency versions and maintain a package lockfile.
+
+Avoid unnecessary dependencies.
+
+---
+
+# 4. COMPLETE CUSTOMER STOREFRONT
+
+Build a premium jewellery shopping experience.
+
+## A. Homepage
+
+Include:
+
+- Premium announcement bar.
+- Responsive navigation.
+- Brand logo(Pakshi).
+- Search functionality.
+- Category navigation.
+- Account icon.
+- Wishlist icon.
+- Shopping cart.
+- Hero banner with premium jewellery imagery.
+- Shop by category.
+- Best-selling products.
+- New arrivals.
+- Trending products.
+- Featured collections.
+- Promotional banners.
+- Customer testimonials.
+- Newsletter subscription.
+- Instagram/social media section.
+- Complete footer.
+
+Homepage should look like a professional jewellery brand, not a generic ecommerce template.
+
+## B. Product Categories
+
+Create categories such as:
+
+- Earrings
+- Necklaces
+- Rings
+- Bracelets
+- Bangles
+- Jewellery Sets
+- Anklets
+- Accessories
+
+Allow admins to create, edit, delete and reorder categories.
+
+## C. Product Listing Page
+
+Features:
+
+- Product grid.
+- Product images.
+- Product name.
+- Selling price.
+- Original price.
+- Discount percentage.
+- Product badges.
+- Wishlist functionality.
+- Sorting.
+- Price filtering.
+- Category filtering.
+- Availability filtering.
+- Search.
+- Pagination or optimized infinite scrolling.
+
+## D. Product Details Page
+
+Include:
+
+- Multiple product images.
+- Image zoom.
+- Product name.
+- Selling price.
+- Original price.
+- Discount.
+- Product description.
+- Available variants.
+- Stock availability.
+- Quantity selector.
+- Add to cart.
+- Buy now.
+- Wishlist.
+- Product specifications.
+- Shipping information.
+- Estimated delivery based on PIN code.
+- Related products.
+- Recently viewed products.
+
+## E. Shopping Cart
+
+Features:
+
+- Add products.
+- Remove products.
+- Update quantities.
+- Display product variants.
+- Subtotal calculation.
+- Coupon application.
+- Shipping charges.
+- Discount calculation.
+- Final payable amount.
+
+All important pricing calculations must be validated on the server.
+
+Never trust prices or discounts submitted by the browser.
+
+## F. Checkout
+
+Build a complete checkout process.
+
+Customer details:
+- Full name.
+- Email.
+- Mobile number.
+- Shipping address.
+- City.
+- State.
+- PIN code.
+
+Checkout functionality:
+
+- Address validation.
+- PIN code serviceability check.
+- Order summary.
+- Coupon validation.
+- Shipping calculation.
+- Final payable amount.
+- Razorpay payment initiation.
+
+COD must not appear anywhere in the checkout process.
+
+---
+
+# 5. CUSTOMER ACCOUNT
+
+Build a complete customer account section.
+
+Features:
+
+- Registration.
+- Login.
+- Logout.
+- Forgot password.
+- Password reset.
+- Profile management.
+- Saved addresses.
+- Wishlist.
+- My Orders.
+- Order details.
+- Payment status.
+- Shipment tracking.
+- Return requests.
+- Refund status.
+
+Implement secure authentication and proper session management.
+
+---
+
+# 6. COMPLETE ADMIN DASHBOARD
+
+The admin panel is a critical part of this project.
+
+Create a separate, secure admin interface.
+
+## A. Dashboard Overview
+
+Display:
+
+- Total revenue.
+- Total orders.
+- Total customers.
+- Total products.
+- Pending orders.
+- Processing orders.
+- Shipped orders.
+- Delivered orders.
+- Cancelled orders.
+- Low-stock products.
+- Recent orders.
+- Top-selling products.
+- Sales charts.
+- Revenue analytics.
+
+All dashboard data must come from the actual database.
+
+Do not use hardcoded statistics.
+
+## B. Product Management
+
+Admin must be able to:
+
+- Create products.
+- Edit products.
+- Delete products.
+- Upload multiple images.
+- Manage product descriptions.
+- Manage categories.
+- Set selling prices.
+- Set original prices.
+- Configure discounts.
+- Manage variants.
+- Manage SKU.
+- Manage stock quantities.
+- Set product visibility.
+- Mark products as featured.
+- Manage product SEO metadata.
+
+## C. Inventory Management
+
+Features:
+
+- Stock tracking.
+- Stock adjustments.
+- Low-stock alerts.
+- Out-of-stock status.
+- SKU management.
+- Inventory movement history.
+
+Prevent overselling when multiple customers purchase the same product simultaneously.
+
+## D. Order Management
+
+Admin must be able to:
+
+- View all orders.
+- Search orders.
+- Filter orders.
+- View customer details.
+- View payment status.
+- View order items.
+- Update order status.
+- Cancel eligible orders.
+- Process returns.
+- Initiate eligible refunds.
+- View shipment information.
+- Download invoices.
+
+Order statuses should include:
+
+Pending Payment, Paid, Processing, Ready to Ship, Shipped, Delivered, Cancelled, Return Requested, Returned, Refund Initiated and Refunded.
+
+Maintain an order status history.
+
+## E. Coupon Management
+
+Admin can:
+
+- Create coupons.
+- Edit coupons.
+- Delete coupons.
+- Configure percentage discounts.
+- Configure fixed discounts.
+- Set minimum order value.
+- Set maximum discount.
+- Set expiry date.
+- Configure usage limits.
+- Configure per-customer limits.
+- Activate or deactivate coupons.
+
+Validate all coupons on the backend.
+
+
+## H. FESTIVAL & SEASONAL CAMPAIGN MANAGEMENT
+
+Build a database-driven campaign manager so the store owner can launch festival sales without asking a developer to modify code or redeploy the website.
+
+Supported campaign examples:
+- Diwali, Holi, Raksha Bandhan, Valentine's Day, Christmas and New Year.
+- Custom campaigns such as Anniversary Sale, Summer Sale, Clearance Sale and New Collection Launch.
+
+Admin campaign controls:
+- Create, edit, duplicate, preview, schedule, activate, pause and archive campaigns.
+- Set campaign name, description, start/end date and time, and store timezone (Asia/Kolkata by default).
+- Upload separate desktop and mobile hero banners.
+- Configure headline, subtitle, CTA text and destination URL.
+- Choose featured products, categories and collections.
+- Configure announcement-bar text and promotional sections.
+- Set campaign theme tokens such as background, accent and text colours, while preserving brand-wide design and accessibility.
+- Preview the campaign before publishing.
+- Automatically activate/deactivate campaigns at the scheduled time; provide a safe manual override.
+- If campaigns overlap, apply an explicit priority rule and show the conflict in the admin UI. Never silently combine conflicting discounts or themes.
+
+Discount and coupon rules:
+- Support percentage and fixed-amount discounts, selected products/categories, minimum cart value, maximum discount, usage limits, per-customer limits and validity windows.
+- Allow coupon codes and automatic promotions that do not require a code.
+- Define whether discounts can be combined; default to no stacking unless explicitly configured.
+- Show the customer the exact discount and final payable amount before payment.
+- Validate every rule on the server and recalculate the final order total at checkout.
+- Prevent expired, not-yet-active, exhausted or ineligible offers from being applied.
+- Keep a record of campaign usage and the discount applied to each order.
+- Do not change the original product price permanently when a campaign ends.
+
+Campaign reporting:
+- Track campaign views/clicks where consent and analytics configuration allow, coupon usage, orders, revenue and average order value.
+- Clearly distinguish attributed campaign revenue from total store revenue.
+- Provide date-range filters and CSV export where practical.
+
+Technical requirements:
+- Add proper database models and migrations for campaigns, campaign placements/assets, promotion rules and coupon usage as appropriate.
+- Store campaign configuration in the database; do not hardcode festival dates, banners or discounts in frontend code.
+- Ensure scheduled campaign changes work reliably even when no admin is logged in.
+- Use server-side time checks as the source of truth.
+- Add RBAC permissions and audit logs for campaign changes.
+- Add tests for campaign scheduling, time boundaries, overlapping campaigns, discount stacking, coupon limits, timezone handling and campaign expiry.
+- The normal storefront must remain unchanged when no campaign is active.
+- Never let a campaign override checkout totals or payment amounts without server-side validation.
+
+Goal: the admin should be able to launch a complete festival campaign in a few minutes from the dashboard, without code changes or a deployment.
+
+## F. Customer Management
+
+Features:
+
+- Customer list.
+- Customer details.
+- Order history.
+- Purchase history.
+- Customer search.
+- Customer status.
+
+Do not expose sensitive customer information to unauthorized admin roles.
+
+## G. Shipping Management
+
+Create a dedicated shipping management section.
+
+Features:
+
+- Shiprocket account integration.
+- Shipment creation.
+- Courier partner selection.
+- Shipping rate comparison.
+- AWB generation.
+- Shipping label generation.
+- Pickup scheduling.
+- Shipment tracking.
+- Delivery status updates.
+- Return shipment management.
+
+Allow manual courier selection initially and support automated courier selection where Shiprocket API and account permissions permit it.
+
+## H. Settings
+
+Create admin settings for:
+
+- Store information.
+- Logo.
+- Contact details.
+- Shipping policy.
+- Free shipping threshold.
+- Default shipping policy.
+- Tax settings.
+- Currency.
+- Email settings.
+- Payment settings.
+- SEO settings.
+
+Sensitive API credentials must never be editable or exposed through publicly accessible endpoints.
+
+---
+
+# 7. PAYMENT INTEGRATION – RAZORPAY
+
+Implement real Razorpay integration.
+
+Requirements:
+
+1. Create payment orders securely from the backend.
+2. Open Razorpay Checkout.
+3. Support UPI, debit cards, credit cards and other enabled payment methods.
+4. Verify payment signatures on the server.
+5. Implement Razorpay webhooks.
+6. Validate webhook signatures.
+7. Handle duplicate webhook events idempotently.
+8. Maintain payment transaction records.
+9. Handle failed payments.
+10. Handle payment retries.
+11. Support refund processing.
+
+CRITICAL:
+
+Never mark an order as paid based only on frontend success callbacks.
+
+Only verified server-side payment confirmation can mark an order as paid.
+
+Use Razorpay test mode during development.
+
+Never expose secret keys in frontend code.
+
+---
+
+# 8. SHIPPING INTEGRATION – SHIPROCKET
+
+Integrate Shiprocket API.
+
+Complete shipping workflow:
+
+1. Customer places an order.
+2. Backend verifies successful Razorpay payment.
+3. Backend validates customer address and parcel details.
+4. Backend creates shipment in Shiprocket.
+5. Fetch available courier partners.
+6. Select a suitable courier.
+7. Generate AWB.
+8. Generate shipping label.
+9. Schedule pickup.
+10. Track shipment.
+11. Receive delivery updates through webhooks.
+12. Update customer order status.
+13. Display tracking information in customer account.
+
+Important:
+
+- Do not hardcode courier prices.
+- Fetch actual rates where the API supports it.
+- Use actual packed parcel weight and dimensions.
+- Validate PIN code serviceability.
+- Handle unavailable courier partners.
+- Handle API failures and retries.
+- Never create duplicate shipments for the same order.
+- Keep shipment and order statuses synchronized.
+
+Use Shiprocket sandbox or test facilities if available. If live credentials are unavailable, build a properly isolated mock integration and clearly document what remains to be tested with live credentials.
+
+---
+
+# 9. EMAIL NOTIFICATIONS – RESEND
+
+Implement transactional emails.
+
+Required emails:
+
+- Customer registration.
+- Welcome email.
+- Password reset.
+- Order confirmation.
+- Payment successful.
+- Payment failed.
+- Order processing.
+- Order shipped.
+- Tracking information.
+- Order delivered.
+- Refund confirmation.
+
+Use reusable responsive email templates.
+
+Email failures must not break order processing.
+
+Log email delivery attempts and failures.
+
+Start with the free plan, subject to current provider limits.
+
+---
+
+# 10. DATABASE ARCHITECTURE
+
+Design a proper relational PostgreSQL database using Prisma.
+
+Create appropriate models for:
+
+- User
+- Session
+- Account
+- Role
+- Address
+- Category
+- Product
+- ProductImage
+- ProductVariant
+- Inventory
+- InventoryMovement
+- Cart
+- CartItem
+- Wishlist
+- WishlistItem
+- Coupon
+- CouponUsage
+- Order
+- OrderItem
+- Payment
+- Refund
+- Shipment
+- ShipmentEvent
+- ReturnRequest
+- Notification
+- Review
+- StoreSettings
+- AuditLog
+- Campaign
+- CampaignAsset or CampaignPlacement
+- PromotionRule (or an equivalent normalized promotion model)
+- CampaignProduct / CampaignCategory relations where needed
+
+Define:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Database indexes.
+- Appropriate relations.
+- Decimal monetary fields.
+- Created and updated timestamps.
+
+Use database transactions for critical operations.
+
+Prevent duplicate orders, duplicate payments and inventory race conditions.
+
+Do not store monetary values using floating-point database types.
+
+Create proper migration files.
+
+---
+
+# 11. UI/UX DESIGN REQUIREMENTS
+
+The design quality must be comparable to a premium jewellery ecommerce brand.
+
+Visual direction:
+
+- Luxury.
+- Elegant.
+- Minimal.
+- Modern.
+- Premium.
+- Clean typography.
+- High-quality product photography.
+- Consistent spacing.
+- Sophisticated colour palette.
+
+Suggested palette:
+
+- Ivory / Off-white.
+- Champagne Gold.
+- Soft Beige.
+- Charcoal.
+- White.
+
+Design requirements:
+
+- Fully responsive.
+- Mobile-first.
+- Smooth interactions.
+- Consistent button styles.
+- Premium cards.
+- Professional product grids.
+- Proper empty states.
+- Loading skeletons.
+- Error states.
+- Success feedback.
+- Confirmation dialogs.
+- Accessible forms.
+- Clear navigation.
+
+Avoid:
+
+- Generic dashboard templates.
+- Excessive animations.
+- Unnecessary gradients.
+- Random colours.
+- Oversized typography.
+- Cluttered interfaces.
+- Non-functional buttons.
+- Placeholder links.
+
+Create reusable UI components and maintain a consistent design system.
+
+---
+
+# 12. SECURITY REQUIREMENTS
+
+Security is mandatory, not optional.
+
+Perform security checks against relevant OWASP Top 10 risks.
+
+Implement:
+
+- Secure password handling through the authentication provider.
+- Role-based authorization.
+- Server-side permission checks.
+- Input validation using Zod.
+- SQL injection prevention through safe ORM usage.
+- XSS protection.
+- CSRF protection where applicable.
+- Rate limiting.
+- Secure HTTP headers.
+- Secure cookie configuration.
+- Environment variable protection.
+- File upload validation.
+- Image upload restrictions.
+- API authorization.
+- Webhook signature verification.
+- Session security.
+- Sensitive data protection.
+- Audit logging.
+- Error handling without leaking internal details.
+
+Important security rules:
+
+1. Never expose database credentials.
+2. Never expose Razorpay secrets.
+3. Never expose Shiprocket credentials.
+4. Never expose Resend API keys.
+5. Never trust frontend calculations.
+6. Never allow customers to access admin APIs.
+7. Never allow unauthorized inventory changes.
+8. Never allow users to access another customer's orders.
+9. Never log passwords, secrets or payment credentials.
+10. Do not store card details.
+
+Use least-privilege access wherever possible.
+
+Create a security audit report before production deployment.
+
+---
+
+# 13. TESTING REQUIREMENTS
+
+Testing must happen throughout development, not only at the end.
+
+Use:
+
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+## A. Unit Testing
+
+Test:
+
+- Pricing calculations.
+- Discount calculations.
+- Coupon validation.
+- Shipping calculations.
+- Inventory calculations.
+- Product validation.
+- Address validation.
+- Payment state transitions.
+- Order status transitions.
+- Campaign activation and expiry boundaries.
+- Campaign timezone and scheduling behaviour.
+- Coupon eligibility, usage limits and discount stacking.
+- Campaign overlap/priority rules.
+
+## B. Integration Testing
+
+Test:
+
+- Authentication.
+- Database operations.
+- Product CRUD.
+- Cart operations.
+- Checkout.
+- Payment verification.
+- Webhook processing.
+- Inventory updates.
+- Order creation.
+- Shipping API integration.
+- Email notification handling.
+
+## C. End-to-End Testing
+
+Use Playwright to test real user workflows.
+
+Scenario 1:
+Customer visits homepage → Browses products → Opens product → Adds to cart.
+
+Scenario 2:
+Customer adds multiple products → Applies coupon → Proceeds to checkout.
+
+Scenario 3:
+Customer enters address → Completes Razorpay test payment → Order is created.
+
+Scenario 4:
+Admin logs in → Views order → Creates shipment → Generates AWB.
+
+Scenario 5:
+Shipment tracking updates → Customer sees updated delivery status.
+
+Scenario 6:
+Admin creates product → Product becomes visible on storefront.
+
+Scenario 7:
+Customer attempts to access admin dashboard → Access denied.
+
+Scenario 8:
+Customer attempts to access another customer's order → Access denied.
+
+Scenario 9:
+Payment fails → Order is not incorrectly marked as paid.
+
+Scenario 10:
+Duplicate webhook arrives → Duplicate payment/order processing is prevented.
+
+## D. Testing Standards
+
+- Test success scenarios.
+- Test failure scenarios.
+- Test invalid inputs.
+- Test boundary conditions.
+- Test unauthorized requests.
+- Test mobile layouts.
+- Test browser compatibility.
+
+Do not mark tests as passed without actually running them.
+
+Never hide failing tests or use skipped tests to claim completion.
+
+---
+
+# 14. PERFORMANCE AND SEO
+
+Optimize the complete application.
+
+Performance:
+
+- Optimized images.
+- Lazy loading.
+- Efficient database queries.
+- Proper indexes.
+- Pagination.
+- Caching where appropriate.
+- Avoid unnecessary client-side JavaScript.
+- Avoid unnecessary API calls.
+- Optimize Core Web Vitals.
+
+SEO:
+
+- Dynamic page titles.
+- Meta descriptions.
+- Open Graph metadata.
+- Product structured data.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Clean URL structure.
+- Product image alt text.
+- Search engine-friendly product pages.
+
+Target good Lighthouse performance, accessibility, best practices and SEO scores.
+
+Do not fake or hardcode performance scores.
+
+---
+
+
+# 14A. ADDITIONAL BUSINESS-READY FEATURES
+
+Implement these features as part of the roadmap where they fit naturally. Keep them modular and do not delay core checkout, payment, inventory or order correctness for optional integrations.
+
+## A. Abandoned Cart Recovery
+- Detect carts that remain inactive for a configurable period.
+- If the customer has provided contact details and the required consent, send a limited number of recovery emails through Resend.
+- Provide a secure cart recovery link; do not expose another customer's cart.
+- Let admins configure timing and disable the feature.
+- Prevent repeated/spammy messages and log delivery status.
+- Do not send marketing messages without appropriate consent.
+
+## B. Product Reviews and Ratings
+- Allow customers to review products they have purchased.
+- Mark eligible reviews as verified-purchase reviews.
+- Admin can moderate, hide or respond to reviews.
+- Add rating summaries and review sorting.
+- Prevent duplicate reviews for the same eligible purchase unless an edit flow is explicitly supported.
+- Do not fabricate reviews or ratings.
+
+## C. Returns, Exchanges and Refund Policy
+- Provide configurable return/exchange eligibility windows and product exclusions.
+- Let customers submit a return/exchange request with reason and optional photos.
+- Admin can approve/reject requests and record inspection/outcome.
+- Track reverse pickup/return shipment where supported by Shiprocket.
+- Refund only through a verified payment/refund workflow.
+- Clearly show policy terms before purchase; do not promise returns that the business has not approved.
+
+## D. Store Operations and Catalog Tools
+- Support bulk product import/export through validated CSV templates.
+- Provide low-stock thresholds and admin alerts.
+- Keep inventory adjustment history with actor, reason and timestamp.
+- Support product SEO fields, image alt text, SKU/barcode fields where relevant.
+- Provide downloadable order and sales reports with access controls.
+
+## E. Shipping, Packaging and Delivery Transparency
+- Configure shipping fees, free-shipping threshold and customer-facing shipping policy.
+- Keep customer-facing shipping charges separate from actual courier charges billed by the shipping provider.
+- Store parcel weight and dimensions per product or shipment package; support package-level overrides.
+- Show estimated delivery only when supported by the shipping provider and clearly label it as an estimate.
+- Provide shipment exception handling for failed pickup, delayed, lost or returned shipments.
+- Define packaging workflow/status if the business needs a packing checklist.
+
+## F. GST, Invoices and Business Records
+- Design invoice generation to support the business's confirmed tax configuration and required invoice fields.
+- Keep tax rates/configuration editable only by authorized admins.
+- Store an immutable order-time snapshot of item price, discount, shipping, tax and totals so historical invoices do not change when catalog settings change.
+- Do not assume tax rates or provide legal/tax conclusions; confirm the business's applicable requirements with its accountant before live use.
+
+## G. Customer Communication
+- Provide transactional email preferences and delivery logs.
+- Keep optional WhatsApp/SMS integration behind a separate provider adapter and feature flag; do not make it a launch blocker.
+- Obtain and record consent before promotional communication.
+- Keep transactional messages separate from marketing campaigns.
+- Allow admin to preview notification templates.
+
+## H. Analytics and Marketing Readiness
+- Track key funnel events: product view, add to cart, checkout started, payment success/failure and purchase.
+- Prepare optional Google Analytics 4, Meta Pixel and Google Ads conversion integrations behind consent-aware configuration.
+- Never send payment credentials or unnecessary personal data to analytics platforms.
+- Deduplicate purchase events and use server-side verified order/payment data where supported.
+- Provide basic source/campaign reporting without claiming attribution that cannot be measured.
+
+## I. Admin Roles, Audit and Operational Safety
+- Support at least Owner/Super Admin and Staff roles with least-privilege permissions.
+- Restrict sensitive actions such as refunds, credential changes, exports and role management.
+- Require confirmation for destructive or high-impact actions.
+- Maintain audit logs for price, stock, coupon, campaign, order and settings changes.
+- Provide a safe way to disable a broken promotion or integration without taking the storefront offline.
+
+## J. Reliability and Recovery
+- Configure automated database backups and document restore testing.
+- Add error monitoring, structured logs and uptime/health checks.
+- Add retry handling for transient email/shipping/webhook failures without creating duplicate actions.
+- Provide idempotency for payment, order, shipment and webhook workflows.
+- Document incident response steps and credential rotation.
+- Add a production readiness checklist covering domain, HTTPS, email authentication, payment webhooks, shipping credentials and backups.
+
+Prioritization:
+1. Launch-critical: product/catalog, stock, cart, prepaid checkout, payment verification, order management, shipping, transactional emails, security, backups.
+2. Strongly recommended: returns/refunds, reviews, abandoned-cart recovery, campaign manager, reports and bulk catalog tools.
+3. Optional integrations: WhatsApp/SMS, advanced marketing attribution and loyalty/referral programmes. Add these only after the core store is stable and the provider, cost and consent requirements are confirmed.
+
+# 15. DEVELOPMENT PHASES
+
+You MUST follow the development process in these phases.
+
+## PHASE 0 – PROJECT AUDIT AND PLANNING
+
+Before writing code:
+
+- Inspect the existing repository.
+- Understand the current folder structure.
+- Inspect package.json.
+- Inspect existing dependencies.
+- Identify existing code and reusable components.
+- Check the current application status.
+- Identify missing features.
+- Prepare architecture documentation.
+- Prepare database ER diagram.
+- Prepare folder structure.
+- Prepare implementation roadmap.
+
+Do not overwrite existing work without understanding it.
+
+Deliverable: PROJECT_AUDIT.md and DEVELOPMENT_PLAN.md.
+
+## PHASE 1 – FOUNDATION
+
+Implement:
+
+- Next.js setup.
+- Nodejs setup.
+- Tailwind CSS.
+- Database connection.
+- Prisma setup.
+- Authentication.
+- RBAC.
+- Environment configuration.
+- Shared UI components.
+- Error handling.
+- Logging.
+
+Testing gate:
+
+- Build must pass.
+- Database connection must work.
+- Authentication must work.
+- Role authorization must be tested.
+
+Deliverable: Working application foundation.
+
+## PHASE 2 – CUSTOMER STOREFRONT
+
+Implement:
+
+- Homepage.
+- Navigation.
+- Categories.
+- Product listing.
+- Product details.
+- Search.
+- Filters.
+- Wishlist.
+- Responsive layouts.
+
+Testing gate:
+
+- Product browsing.
+- Search.
+- Filters.
+- Mobile responsiveness.
+- UI consistency.
+
+Deliverable: Complete functional storefront.
+
+## PHASE 3 – ADMIN DASHBOARD
+
+Implement:
+
+- Dashboard.
+- Product CRUD.
+- Category CRUD.
+- Inventory.
+- Coupon management.
+- Customer management.
+- Order management.
+- Analytics.
+- Admin settings.
+- Festival and seasonal campaign management.
+- Campaign scheduling, preview and activation.
+- Campaign banner and homepage placement management.
+- Promotion rules and campaign analytics.
+
+Testing gate:
+
+- CRUD tests.
+- Role authorization tests.
+- Inventory tests.
+- Dashboard data validation.
+
+Deliverable: Functional admin dashboard.
+
+## PHASE 4 – CART AND CHECKOUT
+
+Implement:
+
+- Cart.
+- Quantity management.
+- Price calculation.
+- Coupons.
+- Address management.
+- Shipping calculation.
+- Checkout.
+
+Testing gate:
+
+- Cart tests.
+- Coupon tests.
+- Pricing validation.
+- Checkout validation.
+
+Deliverable: Working checkout system.
+
+## PHASE 5 – PAYMENT INTEGRATION
+
+Implement Razorpay test-mode integration.
+
+Test:
+
+- Successful payment.
+- Failed payment.
+- Payment retry.
+- Signature verification.
+- Duplicate webhook.
+- Refund workflow.
+
+Deliverable: Verified payment workflow.
+
+## PHASE 6 – SHIPPING INTEGRATION
+
+Implement Shiprocket integration.
+
+Test:
+
+- PIN code serviceability.
+- Shipping rate retrieval.
+- Shipment creation.
+- Courier selection.
+- AWB generation.
+- Label generation.
+- Pickup scheduling.
+- Tracking updates.
+
+Deliverable: Functional shipping workflow.
+
+## PHASE 7 – EMAIL AND NOTIFICATIONS
+
+Implement Resend integration.
+
+Test:
+
+- Order emails.
+- Payment emails.
+- Shipping emails.
+- Password reset.
+- Email failure handling.
+
+Deliverable: Complete transactional notification system.
+
+## PHASE 7A – CAMPAIGN MANAGEMENT AND BUSINESS OPERATIONS
+
+Implement the festival/seasonal campaign manager and the prioritized operational features that are approved for launch.
+
+Test:
+- Campaign create/edit/preview/schedule/activate/deactivate.
+- Automatic start/end and timezone boundaries.
+- Conflicting campaign priorities.
+- Promotion eligibility, coupon limits and stacking.
+- Abandoned-cart consent and message limits.
+- Review eligibility and moderation.
+- Return/refund permissions and status history.
+- CSV import validation and audit logs.
+
+Deliverable: Admin-manageable campaigns and approved business operations features.
+
+## PHASE 8 – COMPLETE QUALITY ASSURANCE
+
+Perform:
+
+- Unit testing.
+- Integration testing.
+- E2E testing.
+- Security testing.
+- Performance testing.
+- Responsive testing.
+- Accessibility testing.
+- SEO testing.
+- Database integrity checks.
+
+Fix all critical and high-severity issues.
+
+Deliverable: TEST_REPORT.md and SECURITY_AUDIT.md.
+
+## PHASE 9 – PRODUCTION DEPLOYMENT
+
+Prepare:
+
+- Production environment variables.
+- Production database.
+- Database migrations.
+- Vercel deployment.
+- Domain configuration.
+- HTTPS verification.
+- Webhook configuration.
+- Production payment configuration.
+- Shiprocket production credentials.
+- Email domain verification.
+- Backup strategy.
+- Monitoring and logging.
+
+Do not switch payment or shipping to live mode until credentials, webhooks and end-to-end workflows have been verified.
+
+Deliverable: DEPLOYMENT_GUIDE.md and PRODUCTION_CHECKLIST.md.
+
+---
+
+# 16. STRICT AI AGENT WORKING RULES
+
+Follow these rules throughout the project.
+
+1. Work phase by phase.
+2. Never skip a development phase.
+3. Never generate the entire project in one unstructured code dump.
+4. Inspect files before modifying them.
+5. Write clean, reusable and maintainable code.
+6. Follow proper naming conventions.
+7. Maintain separation of concerns.
+8. Never hardcode API secrets.
+9. Never use fake payment success.
+10. Never use fake shipping confirmations.
+11. Never use hardcoded dashboard analytics.
+12. Never leave critical buttons non-functional.
+13. Never leave TODO comments for critical business functionality.
+14. Never silently ignore errors.
+15. Never claim a feature is complete without testing it.
+16. Maintain database migration history.
+17. Maintain proper Git commits after completed milestones.
+18. Update documentation whenever architecture changes.
+19. Do not unnecessarily replace working code.
+20. Use official API documentation for external integrations.
+
+If API credentials are unavailable, create an integration abstraction with clearly isolated mock/test mode. Do not pretend that live integration has been completed.
+
+If a requirement is ambiguous, make a sensible documented assumption. Ask me only when a decision genuinely blocks implementation.
+
+After each phase, provide:
+
+- What was implemented.
+- Files created or modified.
+- Dependencies added.
+- Tests executed.
+- Test results.
+- Bugs identified.
+- Bugs fixed.
+- Remaining issues.
+- Next phase.
+
+Do not proceed past a failed critical testing gate until it is resolved or explicitly documented as an external blocker.
+
+---
+
+# 17. FINAL ACCEPTANCE CRITERIA
+
+The project will only be considered complete when:
+
+- Customer storefront works.
+- Admin dashboard works.
+- Customer authentication works.
+- Product management works.
+- Inventory management works.
+- Cart works.
+- Coupons work.
+- Checkout works.
+- Razorpay payment verification works.
+- Orders are created correctly.
+- Shiprocket integration works.
+- Shipment tracking works.
+- Resend email notifications work.
+- Role-based permissions work.
+- Security checks are completed.
+- Unit tests pass.
+- Integration tests pass.
+- Critical E2E tests pass.
+- Responsive design works.
+- SEO fundamentals are implemented.
+- Production deployment documentation exists.
+- Admin can create, preview, schedule and activate a festival campaign without code changes.
+- Campaign banners and promotional content render correctly on desktop and mobile.
+- Campaign discounts, coupon limits, expiry and stacking rules are enforced server-side.
+- Campaigns automatically start/end correctly using the configured store timezone.
+
+Provide a final project report with actual test results and any remaining limitations.
+
+# FINAL INSTRUCTION
+
+Think and work like a professional software engineering team building a real jewellery e-commerce business.
+
+Prioritize correctness, security, maintainability, UI quality, performance and real-world functionality over development speed.
+
+Start with PHASE 0: inspect my existing project and prepare the complete technical audit.
+
+Do not start random coding before understanding the existing project.
+
+After the audit, begin implementation phase by phase and continue until the complete application is production-ready.

@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/services/*": ["../server/services/*"],
+      "@server/*": ["../server/*"]
+    }
+  }
+}
