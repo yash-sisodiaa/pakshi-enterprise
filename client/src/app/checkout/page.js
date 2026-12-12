@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Script from 'next/script';
 import { Header } from '@/components/storefront/Header';
 import { Footer } from '@/components/storefront/Footer';
 import { Button } from '@/components/ui/Button';
@@ -10,9 +11,10 @@ import { useCart } from '@/context/CartContext';
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, subtotal } = useCart();
+  const { items, subtotal, clearCart } = useCart();
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [user, setUser] = useState(null);
+  const [paying, setPaying] = useState(false);
   const [address, setAddress] = useState({
     fullName: '',
     email: '',
@@ -49,13 +51,89 @@ export default function CheckoutPage() {
   const tax = Math.round(subtotal * 0.03 * 100) / 100;
   const grandTotal = Math.round((subtotal + shipping + tax) * 100) / 100;
 
-  const handleProceedPayment = (e) => {
+  const handleProceedPayment = async (e) => {
     e.preventDefault();
+    setStatusMsg('');
     if (!/^[1-9][0-9]{5}$/.test(address.pincode)) {
       setStatusMsg('Please enter a valid 6-digit Indian PIN code.');
       return;
     }
-    setStatusMsg('Address validated. Ready for Razorpay Prepaid Checkout (Phase 5).');
+
+    setPaying(true);
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+      const orderRes = await fetch(`${apiBase}/api/checkout/create-order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          items: items.map((i) => ({ productId: i.productId, variantId: i.variantId, quantity: i.quantity })),
+          address,
+          paymentMethod: 'PREPAID',
+        }),
+      });
+      const orderData = await orderRes.json().catch(() => ({}));
+      if (!orderRes.ok) {
+        throw new Error(orderData.error || 'Could not initiate order');
+      }
+
+      const payRes = await fetch(`${apiBase}/api/payments/create-order`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          orderNumber: orderData.order.orderNumber,
+          amount: orderData.order.grandTotal,
+        }),
+      });
+      const payData = await payRes.json().catch(() => ({}));
+      if (!payRes.ok) {
+        throw new Error(payData.error || 'Could not create Razorpay order');
+      }
+
+      if (!payData.keyId || typeof window.Razorpay === 'undefined') {
+        setStatusMsg(
+          `Order ${orderData.order.orderNumber} created in Razorpay test/mock mode (add RAZORPAY_KEY_ID in .env to launch live modal).`
+        );
+        return;
+      }
+
+      const rzp = new window.Razorpay({
+        key: payData.keyId,
+        amount: payData.razorpayOrder.amount,
+        currency: 'INR',
+        name: 'Pakshi Jewellery',
+        description: `Order #${orderData.order.orderNumber}`,
+        order_id: payData.razorpayOrder.id,
+        prefill: { name: address.fullName, email: address.email, contact: address.phone },
+        handler: async (response) => {
+          const verifyRes = await fetch(`${apiBase}/api/payments/verify`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+              razorpayOrderId: response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+              razorpaySignature: response.razorpay_signature,
+            }),
+          });
+          if (verifyRes.ok) {
+            clearCart();
+            router.push(`/orders/confirmation?order=${orderData.order.orderNumber}`);
+          } else {
+            setStatusMsg('Payment verification failed. Please contact support or retry.');
+          }
+        },
+      });
+      rzp.on('payment.failed', () => {
+        setStatusMsg('Payment failed. No amount was captured — you can retry safely.');
+      });
+      rzp.open();
+    } catch (err) {
+      setStatusMsg(err.message || 'Payment initiation failed.');
+    } finally {
+      setPaying(false);
+    }
   };
 
   if (checkingAuth) {
@@ -72,6 +150,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <Header />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -187,8 +266,8 @@ export default function CheckoutPage() {
                 Payment Method: <strong>Prepaid Only</strong> (UPI / Cards / NetBanking via Razorpay). Cash on Delivery is not available.
               </div>
 
-              <Button type="submit" variant="primary" size="lg" className="w-full">
-                Pay ₹{grandTotal.toLocaleString('en-IN')}
+              <Button type="submit" variant="primary" size="lg" className="w-full" disabled={paying}>
+                {paying ? 'Initiating Payment...' : `Pay ₹${grandTotal.toLocaleString('en-IN')}`}
               </Button>
             </div>
           </form>

@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Header } from '@/components/storefront/Header';
 import { Footer } from '@/components/storefront/Footer';
 import { ProductCard } from '@/components/storefront/ProductCard';
+import { ProductReviews } from '@/components/storefront/ProductReviews';
 import { Button } from '@/components/ui/Button';
 import { getProductBySlug, getDiscountPercent, SAMPLE_PRODUCTS } from '@/services/catalog';
 import { useCart } from '@/context/CartContext';
@@ -267,6 +268,9 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Customer Reviews */}
+        <ProductReviews productId={product.id} />
 
         {/* Related Products */}
         <section className="mt-20">
