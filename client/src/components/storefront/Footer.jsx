@@ -1,63 +1,110 @@
 import Link from 'next/link';
+import { Mail, MessageCircle } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-[#1e1e1e] text-[#faf8f5] mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
-        <div>
-          <h3 className="text-xl font-serif tracking-[0.2em] uppercase mb-3">Pakshi</h3>
-          <p className="text-sm text-[#faf8f5]/70 leading-relaxed">
-            Handcrafted artificial &amp; demi-fine jewellery designed for modern Indian celebrations.
-          </p>
-        </div>
+    <footer className="bg-[#113832] text-[#faf7f2] border-t border-[#b89146]/40">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+          {/* Brand Column */}
+          <div className="md:col-span-4 space-y-4">
+            <div>
+              <span className="block text-3xl font-serif tracking-[0.22em] uppercase text-[#e6d5b1]">
+                Pakshi
+              </span>
+              <span className="block text-[10px] uppercase tracking-[0.38em] text-[#b89146]">
+                Atelier
+              </span>
+            </div>
+            <p className="text-xs text-[#faf7f2]/75 leading-relaxed max-w-xs">
+              Handcrafted 22K gold-plated kundan, polki, and anti-tarnish demi-fine jewellery — celebrating timeless Indian artistry.
+            </p>
+          </div>
 
-        <div>
-          <h4 className="text-xs uppercase tracking-widest text-[#c9a96e] mb-4">Shop</h4>
-          <ul className="space-y-2 text-sm text-[#faf8f5]/75">
-            <li><Link href="/products?category=earrings" className="hover:text-[#c9a96e]">Earrings</Link></li>
-            <li><Link href="/products?category=necklaces" className="hover:text-[#c9a96e]">Necklaces</Link></li>
-            <li><Link href="/products?category=rings" className="hover:text-[#c9a96e]">Rings</Link></li>
-            <li><Link href="/products?category=bangles" className="hover:text-[#c9a96e]">Bangles</Link></li>
-            <li><Link href="/products?category=jewellery-sets" className="hover:text-[#c9a96e]">Jewellery Sets</Link></li>
-          </ul>
-        </div>
+          {/* Client Care */}
+          <div className="md:col-span-2">
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#e6d5b1] font-semibold mb-4">
+              Client Care
+            </h3>
+            <ul className="space-y-2.5 text-xs text-[#faf7f2]/80">
+              <li>
+                <Link href="/orders" className="hover:text-[#e6d5b1] transition-colors">
+                  Track Your Order
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#e6d5b1] transition-colors">
+                  Shipping &amp; Delivery
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#e6d5b1] transition-colors">
+                  Returns &amp; Care
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#e6d5b1] transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-        <div>
-          <h4 className="text-xs uppercase tracking-widest text-[#c9a96e] mb-4">Customer Care</h4>
-          <ul className="space-y-2 text-sm text-[#faf8f5]/75">
-            <li><Link href="/contact" className="hover:text-[#c9a96e]">Raise a Query / Contact</Link></li>
-            <li><Link href="/account" className="hover:text-[#c9a96e]">My Account</Link></li>
-            <li><Link href="/wishlist" className="hover:text-[#c9a96e]">Wishlist</Link></li>
-            <li><Link href="/cart" className="hover:text-[#c9a96e]">Shopping Bag</Link></li>
-            <li><a href="mailto:yashsisodia5062@gmail.com" className="hover:text-[#c9a96e]">yashsisodia5062@gmail.com</a></li>
-            <li><a href="tel:+918979697810" className="hover:text-[#c9a96e]">+91 8979697810</a></li>
-          </ul>
-        </div>
+          {/* Concierge */}
+          <div className="md:col-span-3">
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#e6d5b1] font-semibold mb-4">
+              Atelier Concierge
+            </h3>
+            <div className="space-y-2.5 text-xs text-[#faf7f2]/80">
+              <p>Mon – Sat · 10:30 AM – 6:00 PM IST</p>
+              <p>
+                <a
+                  href="https://wa.me/919999999999"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[#e6d5b1] hover:underline"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  WhatsApp Styling Concierge
+                </a>
+              </p>
+              <p>
+                <Link href="/contact" className="hover:text-[#e6d5b1] transition-colors">
+                  Book a Bridal Consultation →
+                </Link>
+              </p>
+            </div>
+          </div>
 
-        <div>
-          <h4 className="text-xs uppercase tracking-widest text-[#c9a96e] mb-4">Newsletter</h4>
-          <p className="text-sm text-[#faf8f5]/70 mb-3">
-            Receive early access to festive collections and exclusive offers.
-          </p>
-          <div className="flex gap-2">
-            <input
-              type="email"
-              placeholder="Your email"
-              aria-label="Newsletter email"
-              className="w-full px-3 py-2 text-sm bg-[#faf8f5]/10 border border-[#faf8f5]/20 rounded-md text-[#faf8f5] placeholder:text-[#faf8f5]/40 focus:outline-none focus:border-[#c9a96e]"
-            />
-            <button
-              type="button"
-              className="px-4 py-2 text-sm bg-[#c9a96e] text-[#1e1e1e] font-medium rounded-md hover:bg-[#b89558] transition-colors"
-            >
-              Join
-            </button>
+          {/* Newsletter */}
+          <div className="md:col-span-3">
+            <h3 className="text-[11px] uppercase tracking-[0.2em] text-[#e6d5b1] font-semibold mb-4">
+              Join The Atelier
+            </h3>
+            <p className="text-xs text-[#faf7f2]/75 mb-3">
+              Receive early invitations to festive drops &amp; limited editions.
+            </p>
+            <form className="flex rounded-full overflow-hidden border border-[#b89146]/50 bg-[#0b2823]">
+              <input
+                type="email"
+                placeholder="Your email address"
+                className="flex-1 px-4 py-2.5 text-xs bg-transparent text-white placeholder:text-[#faf7f2]/50 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                className="px-4 py-2.5 bg-[#b89146] text-[#113832] hover:bg-[#e6d5b1] transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+              </button>
+            </form>
           </div>
         </div>
-      </div>
 
-      <div className="border-t border-[#faf8f5]/10 py-5 px-4 text-center text-xs text-[#faf8f5]/50">
-        © {new Date().getFullYear()} Pakshi Jewellery. All rights reserved. Prices inclusive of applicable taxes.
+        <div className="mt-12 pt-6 border-t border-[#b89146]/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#faf7f2]/65">
+          <p>© {new Date().getFullYear()} Pakshi Enterprise. All rights reserved.</p>
+          <p>Crafted with pride in India</p>
+        </div>
       </div>
     </footer>
   );

@@ -1,16 +1,40 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
 :root {
-  --bg-ivory: #faf8f5;
-  --bg-beige: #efeae2;
-  --accent-gold: #c9a96e;
-  --accent-gold-dark: #a8874c;
-  --text-charcoal: #1e1e1e;
-  --text-muted: #5c5852;
+  --bg-canvas: #faf7f2;
+  --bg-parchment: #f3ece1;
+  --bg-card: #fffdf9;
+  --brand-emerald: #113832;
+  --brand-emerald-dark: #0b2823;
+  --brand-gold: #b89146;
+  --brand-gold-soft: #e6d5b1;
+  --text-ink: #1c1917;
+  --text-taupe: #6e655d;
+  --border-warm: #e7dfd3;
 }
 
 body {
-  background-color: var(--bg-ivory);
-  color: var(--text-charcoal);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-ink);
+  font-family: var(--font-sans);
+}
+
+.atelier-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-ink);
+}
+
+.atelier-kicker {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-weight: 500;
+  color: var(--brand-gold);
 }
